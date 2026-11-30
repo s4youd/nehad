@@ -746,13 +746,14 @@ html.theme-fade body,html.theme-fade .nav,html.theme-fade .tcard,html.theme-fade
 .lamp-shade-hi{fill:#8FB0B1}
 .lamp-rim{fill:#5B7B7C}
 .lamp-bulb{fill:#d4cbc2;transition:fill .5s var(--ease),filter .5s var(--ease)}
-.lamp-pull{stroke:#B8A89E;stroke-width:1.3}
+.lamp-rope{fill:none;stroke:#B8A89E;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lamp-rope-twist{fill:none;stroke:#8F7E73;stroke-width:2.4;stroke-linecap:butt;stroke-dasharray:1.1 1.9;opacity:.75}
 .lamp-bead{fill:#DFCDC3;stroke:#B9A79B;stroke-width:1}
 .lamp-swing{transform-origin:32px 0;transform-box:view-box}
 .lamp.is-swing .lamp-swing{animation:lampSwing 1.7s ease-out}
 @keyframes lampSwing{0%{transform:rotate(0)}15%{transform:rotate(3.4deg)}35%{transform:rotate(-2.4deg)}55%{transform:rotate(1.3deg)}75%{transform:rotate(-.5deg)}100%{transform:rotate(0)}}
 .lamp-handle{
-  position:absolute;left:28px;top:120px;width:40px;height:70px;border-radius:20px;pointer-events:auto;cursor:grab;touch-action:none;
+  position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;pointer-events:auto;cursor:grab;touch-action:none;transform:translate(24px,142px);
   -webkit-tap-highlight-color:transparent;
 }
 .lamp-handle:active{cursor:grabbing}
@@ -771,7 +772,8 @@ html.theme-fade body,html.theme-fade .nav,html.theme-fade .tcard,html.theme-fade
 html[data-theme="dark"] .lamp-cone{opacity:.5}
 @media (max-width:900px){.lamp-cone{display:none}}
 html[data-theme="dark"] .lamp-bulb{fill:#FFE9B8;filter:drop-shadow(0 0 8px rgba(255,226,170,.95)) drop-shadow(0 0 22px rgba(255,214,140,.55))}
-html[data-theme="dark"] .lamp-pull{stroke:#9C8D83}
+html[data-theme="dark"] .lamp-rope{stroke:#A89A90}
+html[data-theme="dark"] .lamp-rope-twist{stroke:#6F625A}
 html[data-theme="dark"] .lamp-cord{stroke:#6F7B7C}
 @media print{.lamp,.lamp-cone{display:none!important}}
 </style>
@@ -857,7 +859,7 @@ html[data-theme="dark"] .lamp-cord{stroke:#6F7B7C}
 </header>
 
 <div class="lamp" id="lamp" aria-label="Light and dark mode lamp">
-  <svg viewBox="0 0 64 190" aria-hidden="true">
+  <svg id="lampSvg" viewBox="0 0 64 190" aria-hidden="true">
     <g class="lamp-swing">
       <line class="lamp-cord" x1="32" y1="0" x2="32" y2="72"/>
       <circle class="lamp-bulb" cx="32" cy="114" r="6.5"/>
@@ -865,8 +867,9 @@ html[data-theme="dark"] .lamp-cord{stroke:#6F7B7C}
       <path class="lamp-shade-hi" d="M20 104 Q21 85 32 77 Q27 88 27 104Z" opacity=".55"/>
       <ellipse class="lamp-rim" cx="32" cy="112" rx="19" ry="4.2"/>
       <rect x="29" y="64" width="6" height="9" rx="2" fill="#5B7B7C"/>
-      <line class="lamp-pull" id="lampLine" x1="47" y1="110" x2="47" y2="152"/>
-      <circle class="lamp-bead" id="lampBead" cx="47" cy="156" r="5"/>
+      <path class="lamp-rope" id="ropeBase" d="M47 110V160"/>
+      <path class="lamp-rope-twist" id="ropeTwist" d="M47 110V160"/>
+      <ellipse class="lamp-bead" id="lampBead" cx="47" cy="165" rx="4.6" ry="6"/>
     </g>
   </svg>
   <button class="lamp-handle" id="lampBtn" type="button" role="switch" aria-checked="false" aria-label="Dark mode. Pull the cord to switch"></button>
@@ -1917,15 +1920,17 @@ const CLINIC = {
   if (reduce) $$(".reveal").forEach(el => { el.style.opacity = 1; });
 })();
 
-/* ---------- Dark mode: pull-cord lamp ---------- */
+/* ---------- Dark mode: pull-cord lamp (verlet rope) ---------- */
 (function(){
   const root=document.documentElement, KEY="nm-theme";
   const lamp=document.getElementById("lamp"), btn=document.getElementById("lampBtn");
-  const line=document.getElementById("lampLine"), bead=document.getElementById("lampBead");
+  const svg=document.getElementById("lampSvg"), base=document.getElementById("ropeBase"), twist=document.getElementById("ropeTwist"), bead=document.getElementById("lampBead");
   const meta=document.querySelector('meta[name="theme-color"]');
   const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const L0=152, B0=156;
-  let pull=0, drag=null, anim=0;
+  const AX=47, AY=110, N=14, LEN=50, SEG=LEN/N;
+  const P=[], Q=[];
+  for(let i=0;i<=N;i++){P.push({x:AX,y:AY+i*SEG});Q.push({x:AX,y:AY+i*SEG})}
+  let drag=null, raf=0, stretch=1, grabbed=null, calm=0;
   const isDark=()=>root.dataset.theme==="dark";
   function sync(){
     btn.setAttribute("aria-checked",String(isDark()));
@@ -1934,7 +1939,57 @@ const CLINIC = {
     if(meta) meta.setAttribute("content",isDark()?"#1B1F21":"#3D4246");
     const r=lamp.getBoundingClientRect(); document.getElementById("lampCone").style.setProperty("--lamp-right",(innerWidth-r.right)+"px");
   }
-  function setPull(v){pull=v;line.setAttribute("y2",L0+v);bead.setAttribute("cy",B0+v)}
+  function draw(){
+    let d="M"+P[0].x.toFixed(2)+" "+P[0].y.toFixed(2);
+    for(let i=1;i<N;i++){const mx=(P[i].x+P[i+1].x)/2,my=(P[i].y+P[i+1].y)/2;d+="Q"+P[i].x.toFixed(2)+" "+P[i].y.toFixed(2)+" "+mx.toFixed(2)+" "+my.toFixed(2)}
+    d+="L"+P[N].x.toFixed(2)+" "+P[N].y.toFixed(2);
+    base.setAttribute("d",d);twist.setAttribute("d",d);
+    const e=P[N],p=P[N-1],ang=Math.atan2(e.y-p.y,e.x-p.x)*180/Math.PI-90;
+    bead.setAttribute("cx",e.x.toFixed(2));bead.setAttribute("cy",(e.y+3).toFixed(2));
+    bead.setAttribute("transform","rotate("+ang.toFixed(1)+" "+e.x.toFixed(2)+" "+e.y.toFixed(2)+")");
+    btn.style.transform="translate("+(e.x-23).toFixed(1)+"px,"+(e.y-20).toFixed(1)+"px)";
+  }
+  function stepSim(){
+    const seg=SEG*stretch;
+    for(let i=1;i<=N;i++){
+      const p=P[i],q=Q[i],vx=(p.x-q.x)*.985,vy=(p.y-q.y)*.985;
+      q.x=p.x;q.y=p.y;p.x+=vx;p.y+=vy+.32;
+    }
+    for(let k=0;k<14;k++){
+      P[0].x=AX;P[0].y=AY;
+      if(grabbed){P[N].x=grabbed.x;P[N].y=grabbed.y}
+      for(let i=0;i<N;i++){
+        const a=P[i],b=P[i+1];let dx=b.x-a.x,dy=b.y-a.y;const dist=Math.hypot(dx,dy)||.001;
+        const diff=(dist-seg)/dist;
+        if(i===0){b.x-=dx*diff;b.y-=dy*diff}
+        else if(grabbed&&i+1===N){a.x+=dx*diff;a.y+=dy*diff}
+        else{a.x+=dx*diff*.5;a.y+=dy*diff*.5;b.x-=dx*diff*.5;b.y-=dy*diff*.5}
+      }
+    }
+    let e=0;for(let i=1;i<=N;i++)e+=Math.abs(P[i].x-Q[i].x)+Math.abs(P[i].y-Q[i].y);
+    return e;
+  }
+  function loop(){
+    const e=stepSim();draw();
+    if(!grabbed&&e<.04){calm++}else calm=0;
+    if(calm>20){raf=0;rest();return}
+    raf=requestAnimationFrame(loop);
+  }
+  function rest(){for(let i=0;i<=N;i++){P[i].x=Q[i].x=AX;P[i].y=Q[i].y=AY+i*SEG}draw()}
+  function wake(){calm=0;if(!raf)raf=requestAnimationFrame(loop)}
+  function toSvg(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+  function reducedPull(){ /* no physics: a short straight stretch */
+    const y=AY+LEN+14;P[N].y=y;for(let i=0;i<=N;i++)P[i].y=AY+(y-AY)*i/N;draw();
+    setTimeout(rest,160);
+  }
+  function tapPull(){
+    toggle();
+    if(reduceM){reducedPull();return}
+    stretch=1.28;wake();
+    setTimeout(()=>{stretch=1;P[N].y+=8;wake()},110);
+    swing();
+  }
+  function swing(){lamp.classList.remove("is-swing");void lamp.offsetWidth;lamp.classList.add("is-swing")}
   function apply(t,persist){
     const go=()=>{root.dataset.theme=t;sync()};
     if(persist){try{localStorage.setItem(KEY,t)}catch(e){}}
@@ -1949,42 +2004,40 @@ const CLINIC = {
     }
   }
   function toggle(){apply(isDark()?"light":"dark",true)}
-  function release(from){
-    cancelAnimationFrame(anim);
-    if(reduceM){setPull(0);return}
-    let v=from,vel=0;
-    const step=()=>{vel+=(-v)*.28;vel*=.72;v+=vel;setPull(v);
-      if(Math.abs(v)>.15||Math.abs(vel)>.15)anim=requestAnimationFrame(step);else setPull(0)};
-    step();
-    lamp.classList.remove("is-swing");void lamp.offsetWidth;lamp.classList.add("is-swing");
-  }
-  const MAX=34, TRIG=20;
+  const TRIG=1.17;
   btn.addEventListener("pointerdown",e=>{
-    cancelAnimationFrame(anim);btn.setPointerCapture(e.pointerId);
-    drag={y:e.clientY,fired:false,moved:false};
+    btn.setPointerCapture(e.pointerId);
+    const s=toSvg(e);drag={fired:false,moved:false,sx:e.clientX,sy:e.clientY,ox:P[N].x-s.x,oy:P[N].y-s.y};
+    if(!reduceM){grabbed={x:P[N].x,y:P[N].y};wake()}
   });
   btn.addEventListener("pointermove",e=>{
     if(!drag)return;
-    const d=Math.max(0,Math.min(MAX,(e.clientY-drag.y)*0.9));
-    if(d>3)drag.moved=true;
-    setPull(d);
-    if(d>=TRIG&&!drag.fired){drag.fired=true;toggle()}
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>4)drag.moved=true;
+    if(!drag.moved)return;
+    const s=toSvg(e);let x=s.x+drag.ox,y=s.y+drag.oy;
+    let dx=x-AX,dy=y-AY;const dist=Math.hypot(dx,dy)||1,max=LEN*1.34;
+    if(dist>max){x=AX+dx/dist*max;y=AY+dy/dist*max}
+    const dd=Math.min(dist,max);
+    if(reduceM){P[N].x=x;P[N].y=y;for(let i=0;i<=N;i++){P[i].x=AX+(x-AX)*i/N;P[i].y=AY+(y-AY)*i/N}draw()}
+    else{grabbed.x=x;grabbed.y=y;stretch=Math.max(1,Math.min(1.34,dd/LEN))}
+    if(dd/LEN>=TRIG&&y>AY+LEN&&!drag.fired){drag.fired=true;toggle()}
   });
   const end=()=>{if(!drag)return;const d=drag;drag=null;
-    if(!d.moved){ /* plain tap: do a quick pull */
-      setPull(TRIG+4);toggle();setTimeout(()=>release(TRIG+4),90);
-    }else release(pull)};
+    if(!d.moved){grabbed=null;stretch=1;tapPull();return}
+    grabbed=null;stretch=1;
+    if(reduceM)setTimeout(rest,120);else{wake();swing()}
+  };
   btn.addEventListener("pointerup",end);
   btn.addEventListener("pointercancel",end);
   btn.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();setPull(TRIG+4);toggle();setTimeout(()=>release(TRIG+4),90)}
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();tapPull()}
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{
     let saved=null;try{saved=localStorage.getItem(KEY)}catch(_){}
     if(!saved)apply(e.matches?"dark":"light",false);
   });
   addEventListener("resize",sync);
-  sync();
+  sync();draw();
   /* a gentle hint the first time */
   let seen=false;try{seen=localStorage.getItem("nm-lamp-hint")}catch(_){}
   if(!seen&&!root.classList.contains("static")){
