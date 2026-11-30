@@ -6,6 +6,10 @@
 <title>Dr. Nehad Mohamed — Dental Studio, Giza</title>
 <meta name="description" content="Calm, precise dentistry in Giza. Whitening, orthodontics, gum care and family dentistry with Dr. Nehad Mohamed. Book an unhurried appointment.">
 <meta name="theme-color" content="#3D4246">
+<script>(function(){var r=document.documentElement,t=null;try{var q=/[?&]theme=(dark|light)/.exec(location.search);t=q?q[1]:localStorage.getItem("nm-theme")}catch(e){}
+if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t);
+})();</script>
+
 <meta property="og:title" content="Dr. Nehad Mohamed — Dental Studio">
 <meta property="og:description" content="A calmer kind of dentistry. Whitening, orthodontics and everyday care in Giza.">
 <meta property="og:type" content="website">
@@ -643,6 +647,133 @@ html.static .ink-underline path,html.static .success .check path{stroke-dashoffs
   body{background:#fff}
   .sec{padding:24px 0}
 }
+
+/* ---------- 23. Dark mode ---------- */
+:root{color-scheme:light}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#ECE5DF;                 /* text on dark */
+  --slate:#B9B4AF;
+  --sage:#7FA3A5;
+  --sage-deep:#9DBDBE;
+  --sand:#DFCDC3;
+  --ivory:#1B1F21;               /* page */
+  --paper:#252A2D;               /* cards */
+  --sand-10:#2C3134;
+  --sage-10:#273331;
+  --ink-70:rgba(236,229,223,.74);
+  --ink-55:rgba(236,229,223,.56);
+  --line:rgba(236,229,223,.14);
+  --line-soft:rgba(236,229,223,.08);
+  --deep:#14181A;                /* dark bands (marquee, footer) */
+  --deep-2:#171B1D;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25),0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-md:0 2px 4px rgba(0,0,0,.2),0 24px 60px -28px rgba(0,0,0,.65);
+  --shadow-lg:0 40px 90px -40px rgba(0,0,0,.8);
+}
+html[data-theme="dark"] body{background:var(--ivory);color:var(--ink)}
+html[data-theme="dark"] ::selection{background:var(--sage);color:#101314}
+/* buttons and pressed states: ink was a dark fill, now sand */
+html[data-theme="dark"] .btn{--bg:var(--sand);--fg:#272C2F;box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
+html[data-theme="dark"] .btn--ghost{--bg:transparent;--fg:var(--ink);background:transparent}
+html[data-theme="dark"] .btn--ghost:hover{background:var(--paper);border-color:rgba(236,229,223,.3)}
+html[data-theme="dark"] .btn--sage{--bg:var(--sage);--fg:#0F1415}
+html[data-theme="dark"] .btn--sand{--bg:var(--sand);--fg:#272C2F}
+html[data-theme="dark"] .chipbtn:hover{border-color:rgba(236,229,223,.32)}
+html[data-theme="dark"] .chipbtn[aria-pressed="true"],
+html[data-theme="dark"] .daybtn[aria-pressed="true"]{background:var(--sand);border-color:var(--sand);color:#272C2F}
+html[data-theme="dark"] .faq details[open] .sign{background:var(--sand);border-color:var(--sand);color:#272C2F}
+html[data-theme="dark"] .totop{background:var(--sand);color:#272C2F}
+html[data-theme="dark"] .totop:hover{background:var(--sage)}
+html[data-theme="dark"] .shade-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--sand),0 10px 20px -12px rgba(0,0,0,.8)}
+html[data-theme="dark"] .qopt:hover .k{color:#0F1415}
+/* nav / drawer */
+html[data-theme="dark"] .nav.is-stuck{background:rgba(27,31,33,.8);box-shadow:0 1px 0 var(--line-soft),0 10px 30px -24px rgba(0,0,0,.8)}
+html[data-theme="dark"] .burger{background:rgba(236,229,223,.06)}
+html[data-theme="dark"] .drawer{background:rgba(27,31,33,.97)}
+/* bands that used --ink as a dark background */
+html[data-theme="dark"] .marquee{background:var(--deep);color:#CFC8C2}
+html[data-theme="dark"] .sec--dark{background:var(--deep-2)}
+html[data-theme="dark"] .footer{background:var(--deep)}
+html[data-theme="dark"] .sec--sand{background:linear-gradient(180deg,#22272A,#1F2427)}
+html[data-theme="dark"] .sec--sage{background:linear-gradient(180deg,#1F2827,#1B2322)}
+html[data-theme="dark"] .book-aside{background:linear-gradient(165deg,#2E3538,#292F32 60%,#232829);border:1px solid var(--line-soft)}
+/* hero */
+html[data-theme="dark"] .hero::before{background:radial-gradient(circle at 50% 50%,rgba(114,145,147,.2),rgba(114,145,147,0) 62%)}
+html[data-theme="dark"] .art-blob{background:linear-gradient(150deg,#2D3436 0%,#34393B 38%,#2A3837 100%);box-shadow:inset 0 0 90px rgba(0,0,0,.35)}
+html[data-theme="dark"] .tooth-disc{background:radial-gradient(circle at 34% 28%,#3A4144,#2C3235 58%,#252A2D 100%);box-shadow:0 40px 80px -40px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.06)}
+html[data-theme="dark"] .tooth{filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+html[data-theme="dark"] .chip{background:rgba(37,42,45,.82);border-color:rgba(236,229,223,.12);box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+html[data-theme="dark"] .leaf--1{color:#5E807F}
+html[data-theme="dark"] .leaf--2{color:#4E6E6D}
+/* cards and icons */
+html[data-theme="dark"] .tcard .flag,html[data-theme="dark"] .t-icon{background:linear-gradient(145deg,#31383B,#2A3033)}
+html[data-theme="dark"] .tcard:hover .t-icon{background:linear-gradient(145deg,#2F4240,#293836)}
+html[data-theme="dark"] .quiz-top{background:linear-gradient(180deg,#292F32,#252A2D)}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea{background:#1F2427}
+html[data-theme="dark"] .field input:focus,html[data-theme="dark"] .field select:focus,html[data-theme="dark"] .field textarea:focus{background:#171B1D;box-shadow:0 0 0 4px rgba(127,163,165,.2)}
+html[data-theme="dark"] .field input::placeholder,html[data-theme="dark"] .field textarea::placeholder{color:rgba(236,229,223,.34)}
+html[data-theme="dark"] .err{color:#E39A83}
+html[data-theme="dark"] .field.has-error input,html[data-theme="dark"] .field.has-error select{border-color:#D08066}
+html[data-theme="dark"] .bring span{border-color:rgba(236,229,223,.24)}
+html[data-theme="dark"] .stat:hover{background:#2A3033}
+html[data-theme="dark"] .footer .brand-name{color:#fff}
+html[data-theme="dark"] .sheet-close{background:var(--sand-10)}
+html[data-theme="dark"] .sheet-close:hover{background:#3A4144}
+html[data-theme="dark"] dialog::backdrop{background:rgba(8,10,11,.6)}
+
+html[data-theme="dark"] .tcard .badge{color:#272C2F}
+/* smooth cross-fade for browsers without View Transitions */
+html.theme-fade body,html.theme-fade .nav,html.theme-fade .tcard,html.theme-fade .sec,html.theme-fade .quiz,html.theme-fade .book-form,html.theme-fade .visit-card,html.theme-fade .stat,html.theme-fade .field input,html.theme-fade .field select,html.theme-fade .field textarea{
+  transition:background-color .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+
+/* ---------- 24. Lamp with a pull cord (the dark mode switch) ---------- */
+.lamp{
+  position:fixed;top:0;z-index:101;width:64px;height:190px;pointer-events:none;
+  right:max(14px,calc((100vw - var(--wrap))/2 - 84px));
+  transform-origin:50% 0;transform:scale(1.3);
+}
+@media (max-width:1279px){.lamp{right:calc(var(--pad) + 190px)}}
+@media (max-width:1279px){.lamp{transform:scale(1)}}
+@media (max-width:900px){.lamp{right:auto;left:calc(var(--pad) + 62px);transform:scale(.78)}}
+@media (max-width:560px){.lamp{left:calc(var(--pad) + 50px);transform:scale(.7)}}
+.lamp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;max-width:none}
+.lamp-cord{stroke:#8E9A9B;stroke-width:1.6}
+.lamp-shade{fill:#729193}
+.lamp-shade-hi{fill:#8FB0B1}
+.lamp-rim{fill:#5B7B7C}
+.lamp-bulb{fill:#d4cbc2;transition:fill .5s var(--ease),filter .5s var(--ease)}
+.lamp-pull{stroke:#B8A89E;stroke-width:1.3}
+.lamp-bead{fill:#DFCDC3;stroke:#B9A79B;stroke-width:1}
+.lamp-swing{transform-origin:32px 0;transform-box:view-box}
+.lamp.is-swing .lamp-swing{animation:lampSwing 1.7s ease-out}
+@keyframes lampSwing{0%{transform:rotate(0)}15%{transform:rotate(3.4deg)}35%{transform:rotate(-2.4deg)}55%{transform:rotate(1.3deg)}75%{transform:rotate(-.5deg)}100%{transform:rotate(0)}}
+.lamp-handle{
+  position:absolute;left:28px;top:120px;width:40px;height:70px;border-radius:20px;pointer-events:auto;cursor:grab;touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.lamp-handle:active{cursor:grabbing}
+.lamp-handle:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.lamp-hint{position:absolute;right:62px;top:140px;white-space:nowrap;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-55);
+  opacity:0;transform:translateX(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.lamp:hover .lamp-hint,.lamp.show-hint .lamp-hint{opacity:1;transform:none}
+@media (max-width:900px){.lamp-hint{display:none}}
+.lamp-cone{
+  position:fixed;top:0;z-index:97;pointer-events:none;width:440px;height:min(80vh,740px);
+  right:calc(var(--lamp-right,60px) + 41px - 220px);
+  background:linear-gradient(180deg,rgba(255,226,170,.28),rgba(255,226,170,0) 88%);
+  clip-path:polygon(47% 140px,53% 140px,100% 100%,0 100%);filter:blur(5px);
+  opacity:0;transition:opacity .7s var(--ease);mix-blend-mode:screen;
+}
+html[data-theme="dark"] .lamp-cone{opacity:.5}
+@media (max-width:900px){.lamp-cone{display:none}}
+html[data-theme="dark"] .lamp-bulb{fill:#FFE9B8;filter:drop-shadow(0 0 8px rgba(255,226,170,.95)) drop-shadow(0 0 22px rgba(255,214,140,.55))}
+html[data-theme="dark"] .lamp-pull{stroke:#9C8D83}
+html[data-theme="dark"] .lamp-cord{stroke:#6F7B7C}
+@media print{.lamp,.lamp-cone{display:none!important}}
 </style>
 </head>
 <body>
@@ -724,6 +855,24 @@ html.static .ink-underline path,html.static .success .check path{stroke-dashoffs
     </div>
   </div>
 </header>
+
+<div class="lamp" id="lamp" aria-label="Light and dark mode lamp">
+  <svg viewBox="0 0 64 190" aria-hidden="true">
+    <g class="lamp-swing">
+      <line class="lamp-cord" x1="32" y1="0" x2="32" y2="72"/>
+      <circle class="lamp-bulb" cx="32" cy="114" r="6.5"/>
+      <path class="lamp-shade" d="M13 112 Q13 80 32 70 Q51 80 51 112Z"/>
+      <path class="lamp-shade-hi" d="M20 104 Q21 85 32 77 Q27 88 27 104Z" opacity=".55"/>
+      <ellipse class="lamp-rim" cx="32" cy="112" rx="19" ry="4.2"/>
+      <rect x="29" y="64" width="6" height="9" rx="2" fill="#5B7B7C"/>
+      <line class="lamp-pull" id="lampLine" x1="47" y1="110" x2="47" y2="152"/>
+      <circle class="lamp-bead" id="lampBead" cx="47" cy="156" r="5"/>
+    </g>
+  </svg>
+  <button class="lamp-handle" id="lampBtn" type="button" role="switch" aria-checked="false" aria-label="Dark mode. Pull the cord to switch"></button>
+  <span class="lamp-hint" aria-hidden="true">Pull for dark</span>
+</div>
+<div class="lamp-cone" id="lampCone" aria-hidden="true"></div>
 
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="d-link" href="#treatments">Treatments <span>01</span></a>
@@ -1766,6 +1915,82 @@ const CLINIC = {
 
   /* keep the light sweep out of the way of reduced-motion users */
   if (reduce) $$(".reveal").forEach(el => { el.style.opacity = 1; });
+})();
+
+/* ---------- Dark mode: pull-cord lamp ---------- */
+(function(){
+  const root=document.documentElement, KEY="nm-theme";
+  const lamp=document.getElementById("lamp"), btn=document.getElementById("lampBtn");
+  const line=document.getElementById("lampLine"), bead=document.getElementById("lampBead");
+  const meta=document.querySelector('meta[name="theme-color"]');
+  const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const L0=152, B0=156;
+  let pull=0, drag=null, anim=0;
+  const isDark=()=>root.dataset.theme==="dark";
+  function sync(){
+    btn.setAttribute("aria-checked",String(isDark()));
+    btn.setAttribute("aria-label",isDark()?"Dark mode is on. Pull the cord for light mode":"Light mode is on. Pull the cord for dark mode");
+    lamp.querySelector(".lamp-hint").textContent=isDark()?"Pull for light":"Pull for dark";
+    if(meta) meta.setAttribute("content",isDark()?"#1B1F21":"#3D4246");
+    const r=lamp.getBoundingClientRect(); document.getElementById("lampCone").style.setProperty("--lamp-right",(innerWidth-r.right)+"px");
+  }
+  function setPull(v){pull=v;line.setAttribute("y2",L0+v);bead.setAttribute("cy",B0+v)}
+  function apply(t,persist){
+    const go=()=>{root.dataset.theme=t;sync()};
+    if(persist){try{localStorage.setItem(KEY,t)}catch(e){}}
+    if(reduceM||root.classList.contains("static")){go();return}
+    const r=lamp.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+114*(r.height/190);
+    if(document.startViewTransition){
+      const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+      const vt=document.startViewTransition(go);
+      vt.ready.then(()=>root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+rad+"px at "+x+"px "+y+"px)"]},{duration:750,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+    }else{
+      root.classList.add("theme-fade");go();setTimeout(()=>root.classList.remove("theme-fade"),700);
+    }
+  }
+  function toggle(){apply(isDark()?"light":"dark",true)}
+  function release(from){
+    cancelAnimationFrame(anim);
+    if(reduceM){setPull(0);return}
+    let v=from,vel=0;
+    const step=()=>{vel+=(-v)*.28;vel*=.72;v+=vel;setPull(v);
+      if(Math.abs(v)>.15||Math.abs(vel)>.15)anim=requestAnimationFrame(step);else setPull(0)};
+    step();
+    lamp.classList.remove("is-swing");void lamp.offsetWidth;lamp.classList.add("is-swing");
+  }
+  const MAX=34, TRIG=20;
+  btn.addEventListener("pointerdown",e=>{
+    cancelAnimationFrame(anim);btn.setPointerCapture(e.pointerId);
+    drag={y:e.clientY,fired:false,moved:false};
+  });
+  btn.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const d=Math.max(0,Math.min(MAX,(e.clientY-drag.y)*0.9));
+    if(d>3)drag.moved=true;
+    setPull(d);
+    if(d>=TRIG&&!drag.fired){drag.fired=true;toggle()}
+  });
+  const end=()=>{if(!drag)return;const d=drag;drag=null;
+    if(!d.moved){ /* plain tap: do a quick pull */
+      setPull(TRIG+4);toggle();setTimeout(()=>release(TRIG+4),90);
+    }else release(pull)};
+  btn.addEventListener("pointerup",end);
+  btn.addEventListener("pointercancel",end);
+  btn.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();setPull(TRIG+4);toggle();setTimeout(()=>release(TRIG+4),90)}
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{
+    let saved=null;try{saved=localStorage.getItem(KEY)}catch(_){}
+    if(!saved)apply(e.matches?"dark":"light",false);
+  });
+  addEventListener("resize",sync);
+  sync();
+  /* a gentle hint the first time */
+  let seen=false;try{seen=localStorage.getItem("nm-lamp-hint")}catch(_){}
+  if(!seen&&!root.classList.contains("static")){
+    setTimeout(()=>{lamp.classList.add("show-hint");lamp.classList.add("is-swing")},1800);
+    setTimeout(()=>{lamp.classList.remove("show-hint");try{localStorage.setItem("nm-lamp-hint","1")}catch(_){}},6500);
+  }
 })();
 </script>
 </body>
